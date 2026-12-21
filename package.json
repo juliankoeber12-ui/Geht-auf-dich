@@ -1,0 +1,17 @@
+{
+  "name": "geht-auf-dich",
+  "version": "1.2.0",
+  "description": "Geht auf dich! – Trinkspiel-PWA für 2 bis 10 Erwachsene",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

@@ -1,0 +1,10 @@
+# Render Blueprint: „New → Blueprint“ im Render-Dashboard, dieses Repository auswählen.
+services:
+  - type: web
+    name: geht-auf-dich
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
