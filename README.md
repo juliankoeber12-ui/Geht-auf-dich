@@ -1,16 +1,15 @@
-# Geht auf dich! – flache Version fürs iPhone (Version 1.2.0)
+# Geht auf dich! – flache Version fürs iPhone (Version 1.27.1)
 
-Diese Version hat **keine Unterordner**. Alle Dateien liegen direkt nebeneinander. So klappt der Upload zu GitHub auch nur mit dem iPhone, denn Safari lädt keine Ordner hoch. Es sind weniger als 20 Dateien.
+Diese Version hat **keine Unterordner**. Alle Dateien liegen direkt nebeneinander. So klappt der Upload zu GitHub auch nur mit dem iPhone, denn Safari lädt keine Ordner hoch. Es sind rund 20 Dateien.
 
 Du brauchst nur: iPhone, Safari, die App **Dateien**, ein kostenloses Konto bei **GitHub** und eins bei **Render**. Kein PC, kein Terminal.
 
 ---
 
-## 1. ZIP entpacken (Dateien-App)
+## 1. Dateien in der Dateien-App sammeln
 
-1. Die Datei `geht-auf-dich-deploy.zip` in der App **Dateien** speichern (z. B. unter „Auf meinem iPhone → Downloads“).
-2. Kurz auf die ZIP-Datei tippen. Das iPhone entpackt sie automatisch in einen Ordner `geht-auf-dich-deploy`.
-3. Ordner öffnen und prüfen: Darin liegen Dateien wie `index.html`, `app.js`, `server.js`, `package.json`, `render.yaml` und einige Bilder und Schriften. Unterordner gibt es nicht.
+1. Alle Dateien der flachen Version (im Claude-Artefakt der Ordner `deploy-flach`) in der App **Dateien** in einem Ordner speichern, z. B. „Auf meinem iPhone → geht-auf-dich-deploy“. Hast du sie als ZIP bekommen: kurz auf die ZIP tippen, das iPhone entpackt sie selbst.
+2. Ordner öffnen und prüfen: Darin liegen Dateien wie `index.html`, `app.js`, `three.min.js`, `server.js`, `package.json`, `render.yaml` und einige Bilder und Schriften. Unterordner gibt es nicht.
 
 ## 2. GitHub-Konto und privates Repository anlegen
 
@@ -44,20 +43,20 @@ Kontrolle: `https://DEINE-ADRESSE/healthz` zeigt „ok“, und `https://DEINE-AD
 
 - **Link teilen:** Die Render-Adresse in die Kollegen-Gruppe schicken. Wer sie öffnet, kann über „Teilen → Zum Home-Bildschirm“ ein App-Symbol anlegen.
 - **Etwa 1 Minute vorher öffnen:** Im kostenlosen Tarif schläft der Server nach 15 Minuten ohne Besucher ein. Der erste Aufruf weckt ihn, das dauert bis zu einer Minute. Während des Spiels bleibt er wach.
-- **Gastgeber:** Neues Spiel → Geräte → „Raum für Handys und Fernseher öffnen“. Es erscheinen Raumcode und QR-Code.
+- **Gastgeber:** Neues Spiel → Geräte → „Raum für Handys und Zuschauer öffnen“. Es erscheinen Raumcode und QR-Code.
 - **Mitspieler:** QR-Code scannen oder Adresse öffnen → „Spiel beitreten“ → **Mitspieler** wählen, Raumcode und Namen eingeben.
-- **Fernseher:** Am Fernseher-Browser, an einem Laptop am HDMI-Kabel oder per Bildschirmübertragung die Adresse öffnen → „Spiel beitreten“ → **Fernseher** wählen → Raumcode. Der Fernseher zeigt nur Öffentliches, nie Rollen oder geheime Antworten. Vollbild-Knopf rechts oben.
+- **Zuschauer:** Im Browser des Fernsehers oder auf einem Laptop am HDMI-Kabel die Adresse öffnen → „Spiel beitreten“ → **Zuschauer** wählen → Raumcode. Der Zuschauer-Bildschirm zeigt nur Öffentliches, nie Rollen oder geheime Antworten. Vollbild-Knopf rechts oben.
 - Startet Render kurz neu, verbinden sich alle Geräte von selbst wieder („Verbindung wird wiederhergestellt …“).
 - Ohne Server, also nur ein Handy, funktioniert das Spiel wie immer.
 
 ## 6. Updates nur mit dem iPhone
 
-1. Die neue `geht-auf-dich-deploy.zip` in der Dateien-App entpacken (wie in Schritt 1).
+1. Die neuen Dateien in der Dateien-App sammeln (wie in Schritt 1, am besten in einem frischen Ordner).
 2. Auf GitHub im Repository **Add file → Upload files** (Desktop-Website anfordern, siehe oben).
 3. Wie in Schritt 3 **alle** Dateien des neuen Ordners auswählen und hochladen. Gleichnamige Dateien werden dabei ersetzt.
 4. **Commit changes** tippen. Render merkt die Änderung und veröffentlicht die neue Version nach ein paar Minuten automatisch.
 5. Falls eine Datei in einer neuen Version nicht mehr vorkommt: Auf GitHub die Datei antippen → Menü **…** → **Delete file** → **Commit changes**.
-6. Auf den Handys einmal die Seite neu laden. Die App holt sich die neue Version selbst, der Offline-Speicher wird dabei erneuert.
+6. Auf den Handys musst du nichts tun. Die App schaut beim Öffnen und danach alle 10 Minuten nach einer neuen Version und lädt sie im Hintergrund. Übernommen wird sie erst, wenn das Handy im Hauptmenü ist, nie mitten in einer Partie. Dann erscheint kurz „Neue Version … geladen“. Wer es eilig hat: App ganz schließen und neu öffnen.
 
 ## Was ist welche Datei?
 
@@ -68,10 +67,15 @@ Kontrolle: `https://DEINE-ADRESSE/healthz` zeigt „ok“, und `https://DEINE-AD
 | `app.css` | Aussehen |
 | `cards.json` | alle Karten |
 | `sw.js` | Offline-Speicher (Service Worker) |
-| `manifest.webmanifest`, `icon-*.png`, `icon.svg` | App-Symbol und Installation |
+| `manifest.webmanifest`, `icon-*.png`, `icon.svg`, `favicon.ico` | App-Symbol und Installation |
 | `*.woff2`, `SCHRIFTEN-LIZENZ.txt` | Schriften (offline) und ihre Lizenz |
-| `server.js` | Spielserver für mehrere Handys und Fernseher |
+| `three.min.js`, `THREE-LIZENZ.txt` | 3D-Grafik für die Avatare (wird nur geladen, wenn 3D gebraucht wird) und ihre Lizenz |
+| `server.js` | Spielserver für mehrere Handys und Zuschauer |
 | `package.json` | sagt Render, wie der Server gestartet wird |
 | `render.yaml` | Bauplan für Render |
+
+## Admin-Zugang (optional)
+
+Der Admin-Code steht nicht in den Dateien. Er kommt nur aus der Umgebungsvariablen `ADMIN_CODE` auf Render: Dienst öffnen → **Environment** → **Add Environment Variable** → Key `ADMIN_CODE`, Value ein eigener langer Code → **Save Changes**. Ohne diese Variable gibt es keinen Admin-Zugang. In der App: Einstellungen, 7-mal schnell auf die Versionsnummer tippen, Code eingeben. Nach 5 Fehlversuchen in 10 Minuten wird das Gerät gesperrt. Gab es in den letzten 10 Minuten insgesamt 20 Fehlversuche, ist die Code-Eingabe für alle zu, bis es wieder weniger sind. Ein schon angemeldetes Admin-Gerät ist davon nicht betroffen. Nimm einen langen Code (mindestens 12 Zeichen).
 
 Diese flache Version wird automatisch aus der normalen Projektstruktur erzeugt (`npm run build:flat`). Karten und Code bitte in der normalen Struktur ändern, nicht hier.
